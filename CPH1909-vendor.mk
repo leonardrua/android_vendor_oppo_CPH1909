@@ -22,22 +22,24 @@ PRODUCT_PACKAGES += \
 
 # vendor.qti.hardware.soter@1.0.so is the HIDL interface library used by
 # vendor.trustonic.soter@1.0-service. The stock image places it in
-# /system/lib[64] (not /vendor/lib[64]); keep that placement. The VNDK-lite
-# vendor linker namespace includes /system/${LIB} itself (see
-# BoardConfig.mk), and system_lib_file is readable and executable by every
-# domain (public/domain.te), so the 8.1 HAL can load the library from the
+# /system/lib[64] (not /vendor/lib[64]); keep that placement.
+# system_lib_file is readable and executable by every domain
+# (public/domain.te), so the 8.1 HAL can load the library from the
 # Android 10 system partition.
 PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/system/lib/vendor.qti.hardware.soter@1.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib/vendor.qti.hardware.soter@1.0.so \
     vendor/oppo/CPH1909/proprietary/system/lib64/vendor.qti.hardware.soter@1.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.qti.hardware.soter@1.0.so
 
-# Android 8.1 platform libraries that Android 10 no longer ships, kept at
-# their stock /system/lib[64] paths so the VNDK-lite vendor namespace finds
-# them (it searches /system/${LIB} before /vendor/${LIB}):
+# Android 8.1 platform libraries kept at their stock /system/lib[64] paths
+# for the system-side blobs that link them:
 #
-#   libstdc++.so            removed from the platform in Android 9; still
-#                           DT_NEEDED by 126 8.1 vendor ELFs (camera stack,
-#                           IMS/modem daemons, libhwuiext, ...).
+#   libbase-v28.so          patched-SONAME copy of the stock 8.1 libbase
+#                           (see the vendor README, ELF dependency closure).
+#
+# Not shipped, despite older notes here:
+#   libstdc++.so            dropped: Android 10 ships its own
+#                           /system/lib[64]/libstdc++.so (base_system.mk)
+#                           providing the same LIBC_O symbols.
 #   libkeymaster_staging.so removed with the stock keymaster blobs: the
 #                           keymaster@3.0 service is now built from source.
 #

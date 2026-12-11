@@ -23,7 +23,7 @@ deviation is matched by an entry in the device tree's `proprietary-files.txt`.
 | Path | Description |
 | --- | --- |
 | `proprietary/` | the adapted stock dump: `vendor/...` blobs plus selected `/system` blobs (MediaTek native libraries, repacked APKs, stub jars, donor IMS jars) |
-| `CPH1909-vendor.mk` | ~1480 `PRODUCT_COPY_FILES` rules, `PRODUCT_PACKAGES` for the prebuilt APKs and `PRODUCT_SOONG_NAMESPACES` |
+| `CPH1909-vendor.mk` | ~1470 `PRODUCT_COPY_FILES` rules, `PRODUCT_PACKAGES` for the prebuilt APKs and `PRODUCT_SOONG_NAMESPACES` |
 | `Android.mk` | prebuilt APK modules (`BUILD_PREBUILT`, all `LOCAL_CERTIFICATE := platform`) |
 | `Android.bp` | generated Soong namespace plus three manual `dex_import` modules (donor IMS boot jars) |
 | `BoardConfigVendor.mk` | generated, empty |
