@@ -276,7 +276,7 @@ live in `device/oppo/CPH1909/tools/`):
 | --- | --- | --- |
 | `vendor/lib/hw/audio.primary.mt6765.so` | single `mov r0, #0x300` → `#0x200` in `AudioALSAHardware::open()` (`tools/patch-audio-hal-version.py`) | report legacy `audio_hw_device` version 2.0 |
 | `vendor/lib64/libmtk-ril.so` | eight instruction patches (`tools/patch-mtk-ril-parcel-abi.py`) | 8.1 `Parcel` (104 B) vs Android 10 (120 B) stack/heap overflow |
-| `system/lib/libmtk_vt_wrapper.so`, `system/lib64/libmtk_vt_wrapper.so` | rename never-invoked exports `nSnapshot`→`nUpdateNetworkTable`, `nStartRecording`→`nSetCameraParametersWithSim`, stub both to return 0 (`tools/patch-libmtk-vt-wrapper.py`) | donor (Realme C2 QP1A) `ImsService.apk` calls those two natives; the stock 8.1 wrapper library does not export them, and invoking an unresolved native segfaulted `com.mediatek.ims` on every start |
+| `system/lib/libmtk_vt_wrapper.so`, `system/lib64/libmtk_vt_wrapper.so` | replaced with the donor (Realme C2 RMX1941, QP1A) builds from `P-Salik-Dumps/realme_rmx1941_dump` (sha256 64-bit `f4aea31f…`, 32-bit `803905eb…`) | donor `ImsService.apk` calls `nUpdateNetworkTable`/`nSetCameraParametersWithSim`, which the stock 8.1 library does not export; invoking an unresolved native segfaulted `com.mediatek.ims` on every start. Donor lib exports exactly the APK's 18 natives with the same DT_NEEDED closure (drop-in). Marked `-` in `proprietary-files.txt` so re-extraction keeps the donor copies |
 | `vendor/lib/libMtkOmxVdecEx.so`, `.../libMtkOmxVenc.so`, `.../libcam.client.so`, `.../lib64/libcam.client.so` | `patchelf --add-needed libcamera_abi_v28.so` | 8.1 camera/OMX ABI symbols removed in Android 10 |
 
 The audio HAL reports 2.0 so `supportsAudioPatches()` is false and
