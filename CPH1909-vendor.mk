@@ -11,7 +11,6 @@ PRODUCT_PACKAGES += \
     EmCamera \
     LPPeService \
     LocationEM2 \
-    MMIGroup \
     MTKLoggerProxy \
     NlpService \
     RootPA \

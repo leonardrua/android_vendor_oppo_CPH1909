@@ -111,8 +111,8 @@ LineageOS 17.1 rejects `%.apk` entries in `PRODUCT_COPY_FILES`, so the APKs
 are `BUILD_PREBUILT` modules in `Android.mk`, added to `PRODUCT_PACKAGES` and
 signed with `LOCAL_CERTIFICATE := platform` (not `PRESIGNED`).
 
-* **Nine vendor apps** under `/vendor/app`: `EmCamera`, `LPPeService`,
-  `LocationEM2`, `MMIGroup`, `MTKLoggerProxy`, `NlpService`, `RootPA`,
+* **Eight vendor apps** under `/vendor/app`: `EmCamera`, `LPPeService`,
+  `LocationEM2`, `MTKLoggerProxy`, `NlpService`, `RootPA`,
   `WapiCertManager`, `sileadManager` (`LOCAL_VENDOR_MODULE := true`).
 * **System APKs:** `SoterService` (`/system/app`) and `ImsService`
   (`/system/priv-app`, privileged, `LOCAL_DEX_PREOPT := false`). The ColorOS
@@ -121,7 +121,7 @@ signed with `LOCAL_CERTIFICATE := platform` (not `PRESIGNED`).
 
 **Why re-sign:** the stock APKs carry OPPO's platform certificate, which
 cannot match an unofficial LineageOS build. Several join a platform shared
-user (`LPPeService`, `MMIGroup`, `NlpService`, `WapiCertManager`,
+user (`LPPeService`, `NlpService`, `WapiCertManager`,
 `sileadManager`, `SoterService` → `android.uid.system`; `EmCamera`,
 `ImsService` → `android.uid.phone`); without re-signing the package manager
 rejects them at boot for a shared-user signature mismatch.
