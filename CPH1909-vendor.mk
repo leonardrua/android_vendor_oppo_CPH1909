@@ -569,7 +569,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/etc/media_codecs_mediatek_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_mediatek_audio.xml \
     vendor/oppo/CPH1909/proprietary/vendor/etc/media_codecs_mediatek_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_mediatek_video.xml \
     vendor/oppo/CPH1909/proprietary/vendor/etc/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
-    vendor/oppo/CPH1909/proprietary/vendor/etc/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
     vendor/oppo/CPH1909/proprietary/vendor/etc/mmi_audio/rec.wav:$(TARGET_COPY_OUT_VENDOR)/etc/mmi_audio/rec.wav \
     vendor/oppo/CPH1909/proprietary/vendor/etc/mmi_audio/spk.wav:$(TARGET_COPY_OUT_VENDOR)/etc/mmi_audio/spk.wav \
     vendor/oppo/CPH1909/proprietary/vendor/etc/mmigroup/CommonParam.json:$(TARGET_COPY_OUT_VENDOR)/etc/mmigroup/CommonParam.json \
