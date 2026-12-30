@@ -193,7 +193,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/system/lib64/vendor.mediatek.hardware.nvram@1.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.mediatek.hardware.nvram@1.0.so \
     vendor/oppo/CPH1909/proprietary/system/lib64/vendor.mediatek.hardware.power@1.1.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.mediatek.hardware.power@1.1.so \
     vendor/oppo/CPH1909/proprietary/system/lib64/vendor.mediatek.hardware.pq@2.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.mediatek.hardware.pq@2.0.so \
-    vendor/oppo/CPH1909/proprietary/system/lib64/vendor.mediatek.hardware.radio@2.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.mediatek.hardware.radio@2.0.so \
     vendor/oppo/CPH1909/proprietary/system/lib64/vendor.mediatek.hardware.videotelephony@1.0.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
 
 # Stock fingerprint system-side framework stubs. All three are 309-byte empty
@@ -995,7 +994,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmrdumpv.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmrdumpv.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmsbc_mtk.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmsbc_mtk.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmtcloader.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmtcloader.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/libmtk-ril.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmtk-ril.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmtk_arlib.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmtk_arlib.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmtk_drvb.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmtk_drvb.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libmtkcam.DualCam.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmtkcam.DualCam.so \
@@ -1056,9 +1054,7 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libreference-ril.so:$(TARGET_COPY_OUT_VENDOR)/lib/libreference-ril.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libreverb.so:$(TARGET_COPY_OUT_VENDOR)/lib/libreverb.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libril.so:$(TARGET_COPY_OUT_VENDOR)/lib/libril.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/librilfusion.so:$(TARGET_COPY_OUT_VENDOR)/lib/librilfusion.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/librilutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/librilutils.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/librilutilsmtk.so:$(TARGET_COPY_OUT_VENDOR)/lib/librilutilsmtk.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/librrc.so:$(TARGET_COPY_OUT_VENDOR)/lib/librrc.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libsec_mem.so:$(TARGET_COPY_OUT_VENDOR)/lib/libsec_mem.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/libsensor_custom.so:$(TARGET_COPY_OUT_VENDOR)/lib/libsensor_custom.so \
@@ -1143,15 +1139,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.nvram@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.nvram@1.0_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.power@1.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.power@1.1_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.pq@2.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.pq@2.0_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio.deprecated@1.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio.deprecated@1.1_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.0_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.1_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.2_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.2_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.3_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.3_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.4_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.4_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.5_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.5_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.6_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.6_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.radio@2.7_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.radio@2.7_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib/vendor.mediatek.hardware.videotelephony@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.mediatek.hardware.videotelephony@1.0_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/egl/libEGL_mtk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libEGL_mtk.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/egl/libGLESv1_CM_mtk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv1_CM_mtk.so \
@@ -1454,8 +1441,33 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/libreverb.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libreverb.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/libril.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/librilfusion.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librilfusion.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libcares_naptr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcares_naptr.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libladder.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libladder.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtk-rilop.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtk-rilop.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkares.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkares.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkcutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkcutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkconfig.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkconfig.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkconfigutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkconfigutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkhardware_legacy.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkhardware_legacy.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtknetcap.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtknetcap.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtknetutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtknetutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkproperty.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkproperty.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkrillog.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkrillog.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkrilutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkrilutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtksysutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtksysutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtktinyxml.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtktinyxml.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libmtkutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmtkutils.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/libwpfa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libwpfa.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.mtkradioex@1.0.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.mtkradioex@1.1.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.mtkradioex@1.2.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@1.3.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.mtkradioex@1.3.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio_op@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio_op@1.1.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio_op@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio_op@1.2.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio_op@1.3.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio_op@1.3.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio_op@1.4.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio_op@1.4.so \
+    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio_op@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio_op@2.0.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/librilutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librilutils.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/librilutilsmtk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librilutilsmtk.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/libsec_mem.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsec_mem.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/libselinux_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libselinux_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/libsensor_custom.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsensor_custom.so \
@@ -1519,15 +1531,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.nvram@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.nvram@1.0_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.power@1.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.power@1.1_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.pq@2.0_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio.deprecated@1.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio.deprecated@1.1_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.0_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.1_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.2_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.2_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.3_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.3_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.4_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.4_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.5_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.5_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.6_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.6_vendor.so \
-    vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.7_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.radio@2.7_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.videotelephony@1.0_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.wifi.hostapd@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.wifi.hostapd@1.0_vendor.so \
     vendor/oppo/CPH1909/proprietary/vendor/lib64/vendor.mediatek.hardware.wifi.supplicant@1.1_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.wifi.supplicant@1.1_vendor.so \

@@ -175,6 +175,15 @@ the build's platform key replaces the stock signature.
   donor ROM, so the app Java API and native daemon protocol match. The 8.1
   `mtk.md1.status` modem trigger is retained; the donor `volte_md_status`
   daemon is not installed.
+  The RIL HAL is likewise the donor Android 10 set (`mtkfusionrild`,
+  `libmtk-ril.so`, `librilfusion.so`, the `libmtk*` support closure and
+  `vendor.mediatek.hardware.mtkradioex@1.0`-`1.3` /
+  `radio_op@1.1`-`2.0`, 64-bit only): the stock 8.1 RIL registered no
+  `IMtkRadioEx` instance, so the donor app's `getMtkRadioProxy` threw
+  `NoSuchElementException`, `getProvisionedValue` failed with
+  `RADIO_NOT_AVAILABLE` and IMS never registered (VoLTE-only carriers such
+  as Jio then have no voice at all). The donor `libmtk-ril.so` ships with
+  `AT+EAIC=3` (EAIC patch below) and needs no Parcel-ABI patches.
   The ColorOS stub jars (`com.coloros.statistics.jar`, `coloros.support.jar`,
   `com.nearme.romupdate.bugly.jar`) and
   `system/etc/permissions/com.coloros.libraries.xml` were dropped (309-byte
@@ -275,7 +284,7 @@ live in `device/oppo/CPH1909/tools/`):
 | Blob | Patch | Why |
 | --- | --- | --- |
 | `vendor/lib/hw/audio.primary.mt6765.so` | single `mov r0, #0x300` → `#0x200` in `AudioALSAHardware::open()` (`tools/patch-audio-hal-version.py`) | report legacy `audio_hw_device` version 2.0 |
-| `vendor/lib64/libmtk-ril.so` | eight instruction patches (`tools/patch-mtk-ril-parcel-abi.py`) | 8.1 `Parcel` (104 B) vs Android 10 (120 B) stack/heap overflow |
+| `vendor/lib64/libmtk-ril.so` | replaced with the donor (Realme C2 RMX1941, QP1A) Android 10 build and EAIC mode digit flipped to 3 (`tools/patch-mtk-eaic-mode.py`, device tree) | the stock 8.1 RIL registers no `mtkradioex` service, so the donor `com.mediatek.ims` fails `getMtkRadioProxy` (`NoSuchElementException`) and IMS provisioning returns `RADIO_NOT_AVAILABLE` — IMS never registers; being native to Android 10 it also retires the old 8.1 `Parcel` (104 B vs 120 B) instruction patches |
 | `system/lib/libmtk_vt_wrapper.so`, `system/lib64/libmtk_vt_wrapper.so` | replaced with the donor (Realme C2 RMX1941, QP1A) builds from `P-Salik-Dumps/realme_rmx1941_dump` (sha256 64-bit `f4aea31f…`, 32-bit `803905eb…`) | donor `ImsService.apk` calls `nUpdateNetworkTable`/`nSetCameraParametersWithSim`, which the stock 8.1 library does not export; invoking an unresolved native segfaulted `com.mediatek.ims` on every start. Donor lib exports exactly the APK's 18 natives with the same DT_NEEDED closure (drop-in). Marked `-` in `proprietary-files.txt` so re-extraction keeps the donor copies |
 | `vendor/lib/libMtkOmxVdecEx.so`, `.../libMtkOmxVenc.so`, `.../libcam.client.so`, `.../lib64/libcam.client.so` | `patchelf --add-needed libcamera_abi_v28.so` | 8.1 camera/OMX ABI symbols removed in Android 10 |
 | `vendor/lib/libstfaceunlockocl.so` | two conditional branches at `0x4a3164`/`0x4a3acc` (`ble`) changed to unconditional branches (`b`) (`tools/patch-stface-unlock-ocl.py`) | stop the SDK>27 override from renaming the GPU family to `GE8320p` and selecting v10 BEXE kernels (`0x0d01000a`) that stock `libPVROCL` rejects; keep the v9 `GE8320` kernels (`0x0d010009`) |
