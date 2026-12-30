@@ -184,6 +184,10 @@ the build's platform key replaces the stock signature.
   `RADIO_NOT_AVAILABLE` and IMS never registered (VoLTE-only carriers such
   as Jio then have no voice at all). The donor `libmtk-ril.so` ships with
   `AT+EAIC=3` (EAIC patch below) and needs no Parcel-ABI patches.
+  `libsysenv.so` is deliberately kept stock: the donor build drops
+  `sysenv_set_in_user`, which the stock `sysenv_daemon` calls, and the
+  donor RIL set uses no new-only libsysenv symbols (its only libsysenv
+  references are leaked libc++ symbols, resolved from `libc++.so`).
   The ColorOS stub jars (`com.coloros.statistics.jar`, `coloros.support.jar`,
   `com.nearme.romupdate.bugly.jar`) and
   `system/etc/permissions/com.coloros.libraries.xml` were dropped (309-byte
