@@ -164,13 +164,20 @@ the build's platform key replaces the stock signature.
   `mediatek-ims-common.jar 0375391321ada522d9b73eaa6c04f349799843c72c285e416b966026ab175c18`,
   repacked `ImsService.apk dcdb72621a3c80a0b7b9e50a9d66e321633b73dd7d9b384f9e3853be088c21a0`.
   Alongside the Java stack: `system/lib/libimsma*.so` (32-bit),
-  `system/bin/vtservice` (32-bit) with its dependency closure
-  (`libmtk_vt_service.so`, `libsource.so`, `libcomutils.so`,
-  `libdpframework_mtk.so`, `libged_sys.so`, `libgralloc_extra_sys.so`,
-  `libion_mtk_sys.so`, `libion_ulit_sys.so`, `libpq_prot_mtk.so`,
-  `libsignal.so`, `libvt_avsync.so`) and `/system` copies of the
-  `vendor.mediatek.hardware.{videotelephony@1.0,pq@2.0,power@1.1}` HIDL
-  interface libraries. The VoLTE daemons (`volte_{imcb,imsm_93,stack,ua}`)
+  `system/bin/vtservice` (32-bit) and its dependency closure
+  (`libmtk_vt_service.so`, `libsource.so`, `libsink.so`,
+  `libcomutils.so`, `libsignal.so`, `libvt_avsync.so`,
+  `libsysenv_system.so`) plus `/system` copies of the
+  `vendor.mediatek.hardware.videotelephony@1.0` HIDL client library
+  are donor builds (symbol-audited against each other and against
+  `vtservice`); the donor `libimsma_socketwrapper.so` links
+  `libnetd_client.so` directly, retiring the `libims_abi_v28` shim.
+  The graphics closure libs (`libdpframework_mtk.so`, `libged_sys.so`,
+  `libgralloc_extra_sys.so`, `libion_mtk_sys.so`, `libion_ulit_sys.so`,
+  `libpq_prot_mtk.so`, `libshowlogo.so`) and the `/system` copies of
+  `vendor.mediatek.hardware.{pq@2.0,power@1.1}` stay stock: they serve
+  the stock vendor graphics stack and are not DT_NEEDED by the donor
+  VT chain. The VoLTE daemons (`volte_{imcb,imsm_93,stack,ua}`)
   and `libvolte_{core,xdmc}_shr.so` / `libipsec_ims_shr.so` come from the same
   donor ROM, so the app Java API and native daemon protocol match. The 8.1
   `mtk.md1.status` modem trigger is retained; the donor `volte_md_status`
