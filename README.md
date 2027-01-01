@@ -166,8 +166,8 @@ the build's platform key replaces the stock signature.
   Alongside the Java stack: `system/lib/libimsma*.so` (32-bit),
   `system/bin/vtservice` (32-bit) and its dependency closure
   (`libmtk_vt_service.so`, `libsource.so`, `libsink.so`,
-  `libcomutils.so`, `libsignal.so`, `libvt_avsync.so`,
-  `libsysenv_system.so`) plus `/system` copies of the
+  `libcomutils.so`, `libsignal.so`, `libvt_avsync.so`) plus
+  `/system` copies of the
   `vendor.mediatek.hardware.videotelephony@1.0` HIDL client library
   are donor builds (symbol-audited against each other and against
   `vtservice`); the donor `libimsma_socketwrapper.so` links
@@ -177,7 +177,9 @@ the build's platform key replaces the stock signature.
   `libpq_prot_mtk.so`, `libshowlogo.so`) and the `/system` copies of
   `vendor.mediatek.hardware.{pq@2.0,power@1.1}` stay stock: they serve
   the stock vendor graphics stack and are not DT_NEEDED by the donor
-  VT chain. The VoLTE daemons (`volte_{imcb,imsm_93,stack,ua}`)
+  VT chain. `libsysenv_system.so` also stays stock: its only consumer
+  `libshowlogo` takes zero symbols from it (presence-only DT_NEEDED,
+  disasm-verified). The VoLTE daemons (`volte_{imcb,imsm_93,stack,ua}`)
   and `libvolte_{core,xdmc}_shr.so` / `libipsec_ims_shr.so` come from the same
   donor ROM, so the app Java API and native daemon protocol match. The 8.1
   `mtk.md1.status` modem trigger is retained; the donor `volte_md_status`
